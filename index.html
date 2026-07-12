@@ -3,11 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>💕 Rayhan & Jui - The Love Story</title>
-    
-    <!-- Google Fonts -->
+    <title>💕 Rayhan & Jui - The Love Adventure</title>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
-    
     <style>
         * {
             margin: 0;
@@ -17,14 +14,14 @@
 
         body {
             font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(145deg, #fce4ec, #f8e8ff, #e3f2fd);
+            background: linear-gradient(145deg, #0a0015, #1a0a2e, #2d1b4e);
             min-height: 100vh;
-            overflow-x: hidden;
-            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e91e63' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 12 12, auto;
+            overflow: hidden;
+            color: white;
         }
 
-        /* Floating Hearts */
-        .hearts-bg {
+        /* ===== STARFIELD ===== */
+        .stars {
             position: fixed;
             top: 0;
             left: 0;
@@ -32,406 +29,292 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
-            overflow: hidden;
         }
 
-        .heart-float {
+        .star {
             position: absolute;
-            font-size: 24px;
-            animation: floatUp linear infinite;
-            opacity: 0.3;
-            user-select: none;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle ease-in-out infinite alternate;
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.5; }
-            90% { opacity: 0.5; }
-            100% { transform: translateY(-10vh) scale(1.2) rotate(720deg); opacity: 0; }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
         }
 
+        /* ===== CONTAINER ===== */
         .container {
             position: relative;
             z-index: 1;
-            max-width: 1100px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* Header */
-        .header {
+        /* ===== SCREENS ===== */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            padding: 50px 40px;
+            border: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 50px 150px rgba(233, 30, 99, 0.15);
             text-align: center;
-            padding: 30px 0 20px;
+            animation: fadeSlide 0.6s ease;
         }
 
-        .header h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: 3.2rem;
-            background: linear-gradient(135deg, #e91e63, #f06292, #ff6f00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 30px rgba(233, 30, 99, 0.3);
-            letter-spacing: 2px;
+        .screen.active {
+            display: block;
         }
 
-        .header p {
-            font-size: 1.2rem;
-            color: #6a1b4d;
-            background: rgba(255,255,255,0.6);
-            display: inline-block;
-            padding: 8px 30px;
-            border-radius: 50px;
-            backdrop-filter: blur(6px);
-            margin-top: 6px;
-            font-weight: 600;
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Characters */
-        .characters {
+        /* ===== CHARACTERS ===== */
+        .char-display {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px;
-            padding: 30px 0;
-            flex-wrap: wrap;
-        }
-
-        .character {
-            text-align: center;
-            animation: bounceChar 3s ease-in-out infinite;
-        }
-
-        .character:nth-child(2) { animation-delay: 0.5s; }
-
-        @keyframes bounceChar {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-18px); }
-        }
-
-        .character .avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            background: rgba(255,255,255,0.7);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 20px 50px rgba(233, 30, 99, 0.25);
-            border: 4px solid white;
-            margin: 0 auto 12px;
-            transition: 0.4s;
-        }
-
-        .character .avatar:hover {
-            transform: scale(1.08) rotate(-6deg);
-        }
-
-        .character .name {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #4a1a2c;
-            background: rgba(255,255,255,0.7);
-            padding: 4px 24px;
-            border-radius: 40px;
-            backdrop-filter: blur(4px);
-            display: inline-block;
-        }
-
-        .character .badge {
-            font-size: 0.85rem;
-            background: #e91e63;
-            color: white;
-            padding: 2px 16px;
-            border-radius: 30px;
-            margin-top: 6px;
-            display: inline-block;
-        }
-
-        .heart-divider {
-            font-size: 3.5rem;
-            color: #e91e63;
-            animation: pulseHeart 1.2s ease-in-out infinite;
-        }
-
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.3); }
-        }
-
-        /* Proposal Card */
-        .proposal-card {
-            background: rgba(255,255,255,0.75);
-            backdrop-filter: blur(16px);
-            border-radius: 70px;
-            padding: 40px 35px 50px;
-            margin: 30px 0 40px;
-            box-shadow: 0 30px 80px rgba(233, 30, 99, 0.20);
-            border: 2px solid rgba(255,255,255,0.6);
-            text-align: center;
-            transition: 0.5s;
-        }
-
-        .proposal-card:hover {
-            box-shadow: 0 40px 100px rgba(233, 30, 99, 0.30);
-            transform: translateY(-4px);
-        }
-
-        .proposal-card h2 {
-            font-family: 'Pacifico', cursive;
-            font-size: 2.6rem;
-            color: #880e4f;
-            margin-bottom: 10px;
-        }
-
-        .proposal-card .sub {
-            font-size: 1.2rem;
-            color: #6a1b4d;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-
-        .proposal-box {
-            background: linear-gradient(135deg, #fff5f9, #fce4ec);
-            border-radius: 50px;
-            padding: 30px 20px;
-            border: 2px dashed #e91e63;
+            gap: 40px;
             margin: 20px 0;
         }
 
-        .proposal-box .question {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #4a1a2c;
+        .char-display .avatar {
+            font-size: 4.5rem;
+            animation: floatChar 2.5s ease-in-out infinite;
+            display: inline-block;
         }
 
-        .proposal-box .question span {
+        .char-display .avatar:nth-child(2) { animation-delay: 0.5s; }
+
+        @keyframes floatChar {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        .char-display .vs {
+            font-size: 2rem;
             color: #e91e63;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* ===== TITLE ===== */
+        .title {
             font-family: 'Pacifico', cursive;
             font-size: 2.8rem;
+            background: linear-gradient(135deg, #e91e63, #f06292, #ff6f00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
         }
 
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 30px;
-            margin-top: 25px;
-            flex-wrap: wrap;
-            position: relative;
-            min-height: 80px;
+        .subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 25px;
         }
 
+        /* ===== BUTTONS ===== */
         .btn {
-            padding: 14px 48px;
-            font-size: 1.4rem;
+            padding: 16px 50px;
+            font-size: 1.3rem;
             font-weight: 700;
             border: none;
             border-radius: 60px;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
             font-family: 'Quicksand', sans-serif;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             letter-spacing: 1px;
-            position: relative;
-            overflow: hidden;
-            user-select: none;
-            transition: all 0.3s ease;
         }
 
-        .btn-yes {
+        .btn-primary {
             background: linear-gradient(135deg, #e91e63, #f06292);
             color: white;
         }
 
-        .btn-yes:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 40px rgba(233, 30, 99, 0.5);
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.4);
         }
 
-        .btn-no {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
             color: white;
-            position: relative;
-            transition: all 0.1s ease;
+            border: 2px solid rgba(255,255,255,0.2);
         }
 
-        /* I Love You Message Overlay */
-        .love-message-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            animation: fadeIn 0.5s ease;
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
         }
 
-        .love-message-overlay.active {
-            display: flex;
+        .btn-success {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(76, 175, 80, 0.4);
         }
 
-        .love-message-content {
-            text-align: center;
-            background: linear-gradient(145deg, #fff5f9, #fce4ec);
-            padding: 60px 50px;
-            border-radius: 80px;
-            box-shadow: 0 50px 150px rgba(233, 30, 99, 0.4);
-            max-width: 600px;
-            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.2); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .love-message-content h2 {
-            font-family: 'Pacifico', cursive;
-            font-size: 3.5rem;
-            color: #e91e63;
-            margin-bottom: 10px;
-        }
-
-        .love-message-content .big-heart {
-            font-size: 5rem;
-            animation: pulseHeart 0.8s ease-in-out infinite;
-            display: block;
-        }
-
-        .love-message-content p {
-            font-size: 1.4rem;
-            color: #4a1a2c;
+        /* ===== CHALLENGE ===== */
+        .challenge-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 40px;
+            padding: 30px 25px;
             margin: 20px 0;
-            line-height: 1.6;
+            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .love-message-content .btn-continue {
-            background: linear-gradient(135deg, #e91e63, #f06292);
+        .challenge-box .question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
             color: white;
-            padding: 15px 50px;
-            border: none;
-            border-radius: 60px;
-            font-size: 1.3rem;
-            font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
             font-family: 'Quicksand', sans-serif;
         }
 
-        .love-message-content .btn-continue:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 40px rgba(233, 30, 99, 0.4);
+        .option-btn:hover {
+            background: rgba(233, 30, 99, 0.2);
+            border-color: #e91e63;
+            transform: scale(1.02);
         }
 
-        /* Response Message */
-        .response-msg {
-            margin-top: 25px;
-            padding: 20px 30px;
-            border-radius: 60px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            display: none;
-            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        .option-btn.correct {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
         }
 
-        .response-msg.show {
-            display: block;
+        .option-btn.wrong {
+            background: rgba(244, 67, 54, 0.3);
+            border-color: #f44336;
         }
 
-        .response-msg.success {
-            background: #e8f5e9;
-            color: #2e7d32;
-            border: 3px solid #4caf50;
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
         }
 
-        .response-msg.info {
-            background: rgba(255,255,255,0.7);
-            color: #4a1a2c;
-            border: 2px solid #e91e63;
-        }
-
-        /* Love Letter */
-        .letter-section {
-            margin: 50px 0 40px;
-            background: rgba(255,255,255,0.7);
-            backdrop-filter: blur(14px);
-            border-radius: 70px;
-            padding: 40px 35px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
-            border: 2px solid rgba(255,255,255,0.5);
-        }
-
-        .letter-section h2 {
-            font-family: 'Pacifico', cursive;
-            font-size: 2.4rem;
-            color: #880e4f;
-            text-align: center;
-            margin-bottom: 18px;
-        }
-
-        .letter-envelope {
-            background: linear-gradient(145deg, #fff8e7, #ffecce);
-            border-radius: 40px;
-            padding: 30px;
-            border: 3px solid #d4a373;
+        /* ===== STAR CATCH GAME ===== */
+        .star-game-area {
             position: relative;
+            height: 250px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+            border: 2px solid rgba(255,255,255,0.05);
         }
 
-        .letter-envelope::before {
-            content: '💌';
+        .catch-star {
             position: absolute;
-            top: -18px;
-            right: 30px;
-            font-size: 2.8rem;
-            animation: floatLetter 2.5s ease-in-out infinite;
+            font-size: 2.5rem;
+            cursor: pointer;
+            animation: starFloat 2s ease-in-out infinite;
+            transition: 0.1s;
+            user-select: none;
         }
 
-        @keyframes floatLetter {
-            0%, 100% { transform: rotate(-8deg) scale(1); }
-            50% { transform: rotate(8deg) scale(1.1); }
+        .catch-star:hover {
+            transform: scale(1.3);
         }
 
-        .letter-content {
-            font-size: 1.15rem;
-            line-height: 1.9;
-            color: #3e2723;
-            white-space: pre-wrap;
-            font-weight: 500;
+        @keyframes starFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(20deg); }
         }
 
-        .letter-content .greeting {
-            font-family: 'Pacifico', cursive;
-            font-size: 1.6rem;
-            color: #bf360c;
+        .score-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            margin: 10px 0;
         }
 
-        .letter-content .sign {
-            font-family: 'Pacifico', cursive;
-            font-size: 1.5rem;
-            color: #6a1b4d;
-            text-align: right;
-            margin-top: 10px;
+        /* ===== PROGRESS ===== */
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
         }
 
-        .letter-seal {
-            text-align: center;
-            margin-top: 12px;
+        .progress-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            transition: 0.5s;
+        }
+
+        .progress-dot.done {
+            background: #4caf50;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .progress-dot.active {
+            background: #e91e63;
+            box-shadow: 0 0 30px rgba(233, 30, 99, 0.4);
+            animation: pulseDot 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+        }
+
+        /* ===== PROPOSAL FINAL ===== */
+        .proposal-final .big-heart {
+            font-size: 6rem;
+            display: block;
+            animation: pulseHeart 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .proposal-final .love-text {
             font-size: 1.8rem;
-            letter-spacing: 10px;
+            font-weight: 700;
+            color: #e91e63;
+            margin: 15px 0;
         }
 
-        /* Confetti */
+        /* ===== CONFETTI ===== */
         .confetti-container {
             position: fixed;
             top: 0;
@@ -443,7 +326,7 @@
             overflow: hidden;
         }
 
-        .confetti {
+        .confetti-piece {
             position: absolute;
             width: 12px;
             height: 12px;
@@ -456,399 +339,362 @@
             100% { transform: translateY(110vh) rotate(720deg) scale(0.2); opacity: 0; }
         }
 
-        /* Responsive */
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 700px) {
-            .header h1 { font-size: 2.2rem; }
-            .characters { gap: 12px; }
-            .character .avatar { width: 100px; height: 100px; font-size: 3.8rem; }
-            .character .name { font-size: 1.2rem; }
-            .heart-divider { font-size: 2.4rem; }
-            .proposal-card { padding: 25px 18px; border-radius: 40px; }
-            .proposal-card h2 { font-size: 1.8rem; }
-            .proposal-box .question { font-size: 1.6rem; }
-            .btn { padding: 12px 28px; font-size: 1.1rem; }
-            .love-message-content { padding: 40px 25px; margin: 20px; }
-            .love-message-content h2 { font-size: 2.5rem; }
-            .letter-section { padding: 25px 18px; border-radius: 40px; }
+            .screen { padding: 30px 20px; border-radius: 40px; }
+            .title { font-size: 2rem; }
+            .char-display .avatar { font-size: 3.5rem; }
+            .options { grid-template-columns: 1fr; }
+            .proposal-final .love-text { font-size: 1.4rem; }
+            .star-game-area { height: 200px; }
         }
 
         @media (max-width: 450px) {
-            .character .avatar { width: 75px; height: 75px; font-size: 2.8rem; }
-            .heart-divider { font-size: 1.8rem; }
-            .proposal-box .question { font-size: 1.2rem; }
-            .btn-group { gap: 14px; }
-            .btn { padding: 10px 20px; font-size: 0.95rem; }
+            .screen { padding: 20px 15px; }
+            .title { font-size: 1.6rem; }
+            .char-display { gap: 15px; }
+            .char-display .avatar { font-size: 2.8rem; }
+            .btn { padding: 12px 30px; font-size: 1rem; }
+            .challenge-box .question { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Background Hearts -->
-    <div class="hearts-bg" id="heartsBg"></div>
+    <!-- ===== STARFIELD ===== -->
+    <div class="stars" id="starfield"></div>
 
-    <!-- Confetti Container -->
+    <!-- ===== CONFETTI ===== -->
     <div class="confetti-container" id="confettiContainer"></div>
 
-    <!-- I Love You Message Overlay -->
-    <div class="love-message-overlay" id="loveMessageOverlay">
-        <div class="love-message-content">
-            <span class="big-heart">💖</span>
-            <h2>I Love You, Jui!</h2>
-            <p>
-                ❤️ Rayhan তোমাকে অসীম ভালোবাসে ❤️<br />
-                🌹 তুমি তার পৃথিবীর সবচেয়ে সুন্দর মানুষ 🌹<br />
-                💫 প্রতিটি মুহূর্ত তোমার সাথে কাটাতে চায় সে 💫
-            </p>
-            <button class="btn-continue" id="continueBtn">💕 চলো এগিয়ে যাই 💕</button>
-        </div>
-    </div>
-
-    <!-- Main Container -->
+    <!-- ===== MAIN CONTAINER ===== -->
     <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <h1>✨ Rayhan & Jui ✨</h1>
-            <p>💖 একটি Disney-স্টাইলের প্রেমের গল্প 💖</p>
+
+        <!-- ===== SCREEN 1: INTRO ===== -->
+        <div class="screen active" id="screenIntro">
+            <div class="char-display">
+                <span class="avatar">👦</span>
+                <span class="vs">❤️</span>
+                <span class="avatar">👧</span>
+            </div>
+            <h1 class="title">🌟 Rayhan & Jui 🌟</h1>
+            <p class="subtitle">💕 একটি ম্যাজিক্যাল লাভ অ্যাডভেঞ্চার 💕</p>
+            <p style="color:rgba(255,255,255,0.7);margin:15px 0;font-size:1.05rem;line-height:1.6;">
+                Jui, Rayhan তোমার জন্য <span style="color:#e91e63;font-weight:700;">৩টি চ্যালেঞ্জ</span> রেখেছে!<br />
+                সব চ্যালেঞ্জ পাস করলে পাবে <span style="color:#ffeb3b;font-weight:700;">একটি বিশেষ সারপ্রাইজ</span>! 💕
+            </p>
+            <button class="btn btn-primary" onclick="startAdventure()">🚀 যাত্রা শুরু করো!</button>
         </div>
 
-        <!-- Characters -->
-        <div class="characters">
-            <div class="character">
-                <div class="avatar">👦</div>
-                <div class="name">Rayhan</div>
-                <div class="badge">💙 প্রেমিক</div>
+        <!-- ===== SCREEN 2: CHALLENGE 1 ===== -->
+        <div class="screen" id="screenChallenge1">
+            <div class="progress-bar">
+                <span class="progress-dot active"></span>
+                <span class="progress-dot"></span>
+                <span class="progress-dot"></span>
             </div>
-            <div class="heart-divider">💕</div>
-            <div class="character">
-                <div class="avatar">👧</div>
-                <div class="name">Jui</div>
-                <div class="badge">💗 প্রেমিকা</div>
-            </div>
-        </div>
-
-        <!-- Proposal Card -->
-        <div class="proposal-card" id="proposalCard">
-            <h2>💍 প্রস্তাব 💍</h2>
-            <div class="sub">❤️ Rayhan → Jui ❤️</div>
-
-            <div class="proposal-box">
-                <div class="question">
-                    <span>Jui</span>, তুমি কি আমার সাথে<br />
-                    সারাজীবন কাটাতে রাজি? <br />
-                    🌹 Will you be my forever? 🌹
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">🌹 চ্যালেঞ্জ ১</h2>
+            <div class="challenge-box">
+                <div class="question">Rayhan তোমাকে প্রথম যে ফুলটি দিয়েছিল সেটি কী ছিল?</div>
+                <div class="options" id="options1">
+                    <button class="option-btn" onclick="checkAnswer(1, 'red')">🌹 লাল গোলাপ</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'yellow')">🌻 সূর্যমুখী</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'pink')">🌸 গোলাপি গোলাপ</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'white')">🤍 সাদা গোলাপ</button>
                 </div>
             </div>
-
-            <div class="btn-group" id="btnGroup">
-                <button class="btn btn-yes" id="btnYes">💖 হ্যাঁ, অবশ্যই!</button>
-                <button class="btn btn-no" id="btnNo">😅 না, এখনই না</button>
-            </div>
-
-            <div class="response-msg" id="responseMsg"></div>
+            <p id="feedback1" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
         </div>
 
-        <!-- Love Letter -->
-        <div class="letter-section">
-            <h2>💌 প্রেমের চিঠি</h2>
-            <div class="letter-envelope">
-                <div class="letter-content">
-                    <div class="greeting">প্রিয় Jui,</div><br />
-                    আজ থেকে অনেক দিন আগে, যখন প্রথম দেখি তোমায়,
-                    আমার সময় থেমে গিয়েছিলো। তুমি যে হাসি দাও,
-                    তা যেন হাজার তারা জ্বলে ওঠে আমার আকাশে।<br /><br />
-
-                    প্রতিটি মুহূর্ত তোমার সাথে কাটানো শুধু স্বপ্নের মতো।
-                    তুমি আমার রোদ, আমার বৃষ্টি, আমার শান্তি।<br /><br />
-
-                    আমি জানি না কীভাবে বলবো, কিন্তু তুমি ছাড়া
-                    এই পৃথিবী আমার জন্য অসম্পূর্ণ।<br /><br />
-
-                    তুমি কি আমার হয়ে থাকবে? চিরকাল?<br /><br />
-
-                    <div class="sign">— তোমার Rayhan 💕</div>
+        <!-- ===== SCREEN 3: CHALLENGE 2 ===== -->
+        <div class="screen" id="screenChallenge2">
+            <div class="progress-bar">
+                <span class="progress-dot done"></span>
+                <span class="progress-dot active"></span>
+                <span class="progress-dot"></span>
+            </div>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">💎 চ্যালেঞ্জ ২</h2>
+            <div class="challenge-box">
+                <div class="question">Rayhan-এর হৃদয়ে কতটি স্পেশাল মেমোরি আছে?</div>
+                <div class="options" id="options2">
+                    <button class="option-btn" onclick="checkAnswer(2, '3')">🌟 ৩টি</button>
+                    <button class="option-btn" onclick="checkAnswer(2, '5')">🌟 ৫টি</button>
+                    <button class="option-btn" onclick="checkAnswer(2, '7')">🌟 ৭টি</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'infinite')">♾️ অসীম</button>
                 </div>
-                <div class="letter-seal">💋 ✨ 💋</div>
             </div>
+            <p id="feedback2" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
         </div>
 
-        <!-- Footer -->
-        <div style="text-align:center; padding:25px 0 10px; font-weight:600; color:#6a1b4d; opacity:0.7; font-size:0.95rem;">
-            🌟 Disney-স্টাইল প্রেমের গল্প — Rayhan & Jui 🌟
+        <!-- ===== SCREEN 4: CHALLENGE 3 ===== -->
+        <div class="screen" id="screenChallenge3">
+            <div class="progress-bar">
+                <span class="progress-dot done"></span>
+                <span class="progress-dot done"></span>
+                <span class="progress-dot active"></span>
+            </div>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">🌟 চ্যালেঞ্জ ৩</h2>
+            <div class="challenge-box">
+                <div class="question">✨ ১০টি তারা ধরো! ✨<br /><span style="font-size:0.9rem;color:rgba(255,255,255,0.6);">তারাগুলোতে ক্লিক করো</span></div>
+                <div class="star-game-area" id="starGameArea">
+                    <div class="score-display" id="starScore">⭐ 0 / 10</div>
+                </div>
+            </div>
+            <p id="feedback3" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
         </div>
+
+        <!-- ===== SCREEN 5: FINAL PROPOSAL ===== -->
+        <div class="screen proposal-final" id="screenFinal">
+            <div class="char-display">
+                <span class="avatar">👦</span>
+                <span class="vs">💕</span>
+                <span class="avatar">👧</span>
+            </div>
+            <span class="big-heart">💖</span>
+            <h1 class="title">🎉 তুমি জিতে গেছো! 🎉</h1>
+            <div class="love-text">Jui, তুমি আমার চিরকালের!</div>
+            <p style="color:rgba(255,255,255,0.8);font-size:1.2rem;margin:15px 0;">
+                ❤️ Rayhan তোমাকে অসীম ভালোবাসে ❤️<br />
+                🌹 তুমি কি আমার সাথে সারাজীবন কাটাতে রাজি? 🌹
+            </p>
+            <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+                <button class="btn btn-success" onclick="sayYes()">💍 হ্যাঁ, অবশ্যই!</button>
+                <button class="btn btn-secondary" id="finalNo" onclick="evadeNo(this)">😅 না, এখনই না</button>
+            </div>
+            <p id="finalResponse" style="font-size:1.3rem;font-weight:700;margin-top:20px;min-height:40px;"></p>
+        </div>
+
     </div>
 
     <script>
         // =============================================
-        // 1. FLOATING HEARTS
+        // 1. STARFIELD
         // =============================================
-        (function createHearts() {
-            const container = document.getElementById('heartsBg');
-            const symbols = ['❤️', '💕', '💖', '💗', '✨', '🌸', '🌺'];
-            for (let i = 0; i < 30; i++) {
-                const el = document.createElement('div');
-                el.className = 'heart-float';
-                el.textContent = symbols[i % symbols.length];
-                el.style.left = Math.random() * 100 + '%';
-                el.style.fontSize = (14 + Math.random() * 30) + 'px';
-                el.style.animationDuration = (12 + Math.random() * 25) + 's';
-                el.style.animationDelay = (Math.random() * 20) + 's';
-                container.appendChild(el);
+        (function createStars() {
+            const container = document.getElementById('starfield');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = 1 + Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDuration = (1.5 + Math.random() * 3) + 's';
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(star);
             }
         })();
 
         // =============================================
-        // 2. I LOVE YOU MESSAGE - Auto Show on Load
+        // 2. SCREEN MANAGEMENT
         // =============================================
-        const loveOverlay = document.getElementById('loveMessageOverlay');
-        const continueBtn = document.getElementById('continueBtn');
-        let overlayShown = false;
-
-        // Show overlay after 1 second
-        setTimeout(() => {
-            loveOverlay.classList.add('active');
-            overlayShown = true;
-        }, 1000);
-
-        // Continue button
-        continueBtn.addEventListener('click', function() {
-            loveOverlay.classList.remove('active');
-            // Show welcome message
-            const responseMsg = document.getElementById('responseMsg');
-            responseMsg.className = 'response-msg show info';
-            responseMsg.innerHTML = '💕 এখন উত্তর দাও Jui! Rayhan অপেক্ষা করছে... 💕<br /><span style="font-size:0.9rem;">⬆️ উপরের প্রশ্নের উত্তর দাও!</span>';
-            
-            // Auto hide after 3s
-            setTimeout(() => {
-                if (!document.getElementById('btnYes').disabled) {
-                    responseMsg.className = 'response-msg';
-                }
-            }, 3500);
-        });
-
-        // =============================================
-        // 3. NO BUTTON - Super Jump + I Love You Message
-        // =============================================
-        const btnNo = document.getElementById('btnNo');
-        const btnYes = document.getElementById('btnYes');
-        const responseMsg = document.getElementById('responseMsg');
-        const confettiContainer = document.getElementById('confettiContainer');
-        const btnGroup = document.getElementById('btnGroup');
-
-        let noClickCount = 0;
-        let isEvading = true;
-        let evadeInterval = null;
-
-        // No button click handler
-        btnNo.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            noClickCount++;
-            
-            // Show "I Love You" message
-            const loveMessages = [
-                '💖 I Love You, Jui! 💖',
-                '❤️ Rayhan loves you! ❤️',
-                '💕 তুমি আমার সবকিছু! 💕',
-                '🌟 You are my everything! 🌟',
-                '💗 I Love You More Than Anything! 💗'
-            ];
-            
-            const randomMsg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
-            
-            // Show love message in response
-            responseMsg.className = 'response-msg show info';
-            responseMsg.innerHTML = `${randomMsg}<br /><span style="font-size:1rem;">😊 এখন বলো "হ্যাঁ"!</span>`;
-            
-            // Auto-hide after 2 seconds
-            setTimeout(() => {
-                if (!btnYes.disabled) {
-                    responseMsg.className = 'response-msg';
-                }
-            }, 2500);
-            
-            // Jump the button (teleport)
-            jumpNoButton();
-            
-            // If clicked too many times, make it even crazier
-            if (noClickCount > 5) {
-                // Super jump - move even farther
-                setTimeout(jumpNoButton, 100);
-                setTimeout(jumpNoButton, 200);
-            }
-            
-            // If clicked more than 10 times, show special message
-            if (noClickCount === 10) {
-                responseMsg.className = 'response-msg show info';
-                responseMsg.innerHTML = '😍 Rayhan পাগল হয়ে যাচ্ছে তোমার জন্য! বলো হ্যাঁ! 💕';
-            }
-        });
-
-        function jumpNoButton() {
-            if (btnNo.disabled) return;
-            
-            const btnRect = btnNo.getBoundingClientRect();
-            const btnWidth = btnRect.width;
-            const btnHeight = btnRect.height;
-            
-            // Get safe boundaries
-            const maxX = window.innerWidth - btnWidth - 20;
-            const maxY = window.innerHeight - btnHeight - 20;
-            const minX = 10;
-            const minY = 10;
-            
-            // Random position
-            let x = Math.random() * (maxX - minX) + minX;
-            let y = Math.random() * (maxY - minY) + minY;
-            
-            // Keep away from Yes button
-            const yesRect = btnYes.getBoundingClientRect();
-            const dx = (x + btnWidth/2) - (yesRect.left + yesRect.width/2);
-            const dy = (y + btnHeight/2) - (yesRect.top + yesRect.height/2);
-            const dist = Math.sqrt(dx*dx + dy*dy);
-            
-            if (dist < 200) {
-                const angle = Math.atan2(dy, dx);
-                x += Math.cos(angle) * 200;
-                y += Math.sin(angle) * 200;
-                x = Math.max(minX, Math.min(maxX, x));
-                y = Math.max(minY, Math.min(maxY, y));
-            }
-            
-            // Apply position with smooth animation
-            btnNo.style.position = 'fixed';
-            btnNo.style.left = x + 'px';
-            btnNo.style.top = y + 'px';
-            btnNo.style.transform = `rotate(${Math.random() * 30 - 15}deg) scale(${0.8 + Math.random() * 0.4})`;
-            
-            // Change text
-            const texts = [
-                '😊 ধরো!', 
-                '💕 বলো হ্যাঁ!', 
-                '🥺 প্লিজ!', 
-                '😘 এখানে!',
-                '💖 ধরো!',
-                '🌟 আসো!',
-                '❤️ আমি!',
-                '💗 লাভ ইউ!'
-            ];
-            btnNo.textContent = texts[Math.floor(Math.random() * texts.length)];
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
         }
 
-        // Auto-evade (button moves on its own)
-        function startAutoEvade() {
-            if (evadeInterval) return;
-            
-            evadeInterval = setInterval(() => {
-                if (isEvading && !btnNo.disabled) {
-                    // Random jump every 300ms
-                    if (Math.random() < 0.7) { // 70% chance to move
-                        jumpNoButton();
+        let currentChallenge = 0;
+
+        function startAdventure() {
+            currentChallenge = 0;
+            showScreen('screenChallenge1');
+            resetChallenge1();
+        }
+
+        // =============================================
+        // 3. CHALLENGE 1
+        // =============================================
+        let challenge1Done = false;
+
+        function resetChallenge1() {
+            challenge1Done = false;
+            document.querySelectorAll('#options1 .option-btn').forEach(b => {
+                b.disabled = false;
+                b.className = 'option-btn';
+            });
+            document.getElementById('feedback1').textContent = '';
+        }
+
+        function checkAnswer(challenge, value) {
+            if (challenge === 1) {
+                if (challenge1Done) return;
+                const btns = document.querySelectorAll('#options1 .option-btn');
+                if (value === 'red') {
+                    btns.forEach(b => {
+                        b.disabled = true;
+                        if (b.textContent.includes('লাল')) b.classList.add('correct');
+                        else b.classList.add('wrong');
+                    });
+                    document.getElementById('feedback1').textContent = '✅ সঠিক! Rayhan তোমাকে প্রথম লাল গোলাপ দিয়েছিল! 💕';
+                    challenge1Done = true;
+                    setTimeout(() => showScreen('screenChallenge2'), 1500);
+                } else {
+                    btns.forEach(b => {
+                        if (b.textContent.includes(value === 'yellow' ? 'সূর্যমুখী' : value === 'pink' ? 'গোলাপি' :
+                                'সাদা')) {
+                            b.classList.add('wrong');
+                            b.disabled = true;
+                        }
+                    });
+                    document.getElementById('feedback1').textContent = '❌ উফ! আবার চেষ্টা করো! 💕';
+                }
+            } else if (challenge === 2) {
+                if (document.getElementById('feedback2').textContent.includes('সঠিক')) return;
+                const btns = document.querySelectorAll('#options2 .option-btn');
+                if (value === 'infinite') {
+                    btns.forEach(b => {
+                        b.disabled = true;
+                        if (b.textContent.includes('অসীম')) b.classList.add('correct');
+                        else b.classList.add('wrong');
+                    });
+                    document.getElementById('feedback2').textContent = '✅ সঠিক! Rayhan-এর ভালোবাসা অসীম! ♾️💕';
+                    setTimeout(() => showScreen('screenChallenge3'), 1500);
+                } else {
+                    btns.forEach(b => {
+                        if (b.textContent.includes(value === '3' ? '৩টি' : value === '5' ? '৫টি' : '৭টি')) {
+                            b.classList.add('wrong');
+                            b.disabled = true;
+                        }
+                    });
+                    document.getElementById('feedback2').textContent = '❌ উফ! আবার চেষ্টা করো! 💕';
+                }
+            }
+        }
+
+        // =============================================
+        // 4. CHALLENGE 3 - Star Catch Game
+        // =============================================
+        let starsCaught = 0;
+        let starGameActive = true;
+
+        function startStarGame() {
+            const area = document.getElementById('starGameArea');
+            const existing = area.querySelectorAll('.catch-star');
+            existing.forEach(s => s.remove());
+
+            starsCaught = 0;
+            starGameActive = true;
+            document.getElementById('starScore').textContent = '⭐ 0 / 10';
+            document.getElementById('feedback3').textContent = '';
+
+            // Create 10 stars
+            for (let i = 0; i < 10; i++) {
+                const star = document.createElement('div');
+                star.className = 'catch-star';
+                star.textContent = '⭐';
+                star.dataset.caught = 'false';
+                const x = 10 + Math.random() * 80;
+                const y = 10 + Math.random() * 70;
+                star.style.left = x + '%';
+                star.style.top = y + '%';
+                star.style.animationDelay = (Math.random() * 2) + 's';
+                star.style.fontSize = (1.8 + Math.random() * 1.5) + 'rem';
+                star.onclick = function(e) {
+                    e.stopPropagation();
+                    if (this.dataset.caught === 'true' || !starGameActive) return;
+                    this.dataset.caught = 'true';
+                    this.textContent = '💖';
+                    this.style.fontSize = '2.5rem';
+                    starsCaught++;
+                    document.getElementById('starScore').textContent = `⭐ ${starsCaught} / 10`;
+                    this.style.animation = 'none';
+
+                    // Confetti pop
+                    fireConfetti(5);
+
+                    if (starsCaught >= 10) {
+                        starGameActive = false;
+                        document.getElementById('feedback3').textContent = '🎉 সব তারা ধরতে পেরেছো! তুমি জিতে গেছো! 🎉';
+                        document.getElementById('feedback3').style.color = '#ffeb3b';
+                        setTimeout(() => showScreen('screenFinal'), 1800);
                     }
-                }
-            }, 300);
+                };
+                area.appendChild(star);
+            }
         }
 
-        startAutoEvade();
-
-        // =============================================
-        // 4. YES BUTTON
-        // =============================================
-        btnYes.addEventListener('click', function(e) {
-            // Stop evading
-            isEvading = false;
-            if (evadeInterval) {
-                clearInterval(evadeInterval);
-                evadeInterval = null;
+        // Start star game when screen 3 shows
+        const observer = new MutationObserver(() => {
+            if (document.getElementById('screenChallenge3').classList.contains('active')) {
+                startStarGame();
             }
-            
-            // Ripple effect
-            createRipple(e, this);
-            
-            // Success message
-            responseMsg.className = 'response-msg show success';
-            responseMsg.innerHTML = '🎉💍 হ্যাঁ!!! তুমি আমার চিরকালের! আমি তোমাকে ভালোবাসি, Jui! 💍🎉<br />❤️ Rayhan ❤️';
-            
-            // Confetti burst
-            fireConfetti(120);
-            
-            // Disable buttons
-            btnYes.disabled = true;
-            btnNo.disabled = true;
-            btnYes.style.opacity = '0.6';
-            btnNo.style.opacity = '0.4';
-            btnNo.style.position = 'relative';
-            btnNo.style.left = 'auto';
-            btnNo.style.top = 'auto';
-            btnNo.style.transform = 'none';
-            
-            // Celebration
-            setTimeout(() => {
-                responseMsg.innerHTML += '<br /><span style="font-size:1.8rem;">💞 Rayhan & Jui Forever 💞</span>';
-            }, 1200);
-            
-            // Magic glow
-            document.querySelector('.proposal-card').style.boxShadow = '0 0 80px rgba(233,30,99,0.6)';
+        });
+        document.querySelectorAll('.screen').forEach(s => {
+            observer.observe(s, { attributes: true, attributeFilter: ['class'] });
         });
 
         // =============================================
-        // 5. CONFETTI
+        // 5. FINAL PROPOSAL
         // =============================================
-        function fireConfetti(count = 60) {
-            const colors = ['#e91e63', '#f06292', '#ff6f00', '#4caf50', '#2196f3', '#ffeb3b', '#9c27b0', '#ff5722', '#00bcd4', '#ff4081'];
+        let noClickCount = 0;
+
+        function sayYes() {
+            document.getElementById('finalResponse').textContent = '🎉💍 হ্যাঁ!!! তুমি আমার চিরকালের! আমি তোমাকে ভালোবাসি! 💍🎉';
+            document.getElementById('finalResponse').style.color = '#4caf50';
+            fireConfetti(150, true);
+            document.querySelectorAll('#screenFinal .btn').forEach(b => b.disabled = true);
+            // Disable no button
+            document.getElementById('finalNo').style.opacity = '0.4';
+            document.getElementById('finalNo').style.cursor = 'not-allowed';
+        }
+
+        function evadeNo(btn) {
+            noClickCount++;
+            const messages = [
+                '💖 বলো হ্যাঁ!',
+                '❤️ Rayhan loves you!',
+                '💕 তুমি আমার সবকিছু!',
+                '🌟 Please!',
+                '💗 I Love You!',
+                '😘 বলো হ্যাঁ!',
+                '🌹 তোমার জন্য!'
+            ];
+            document.getElementById('finalResponse').textContent = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('finalResponse').style.color = '#e91e63';
+
+            // Teleport button
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 120);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.transition = '0.1s ease';
+
+            if (noClickCount > 8) {
+                document.getElementById('finalResponse').textContent = '😍 আমি পাগল হয়ে যাচ্ছি! বলো হ্যাঁ! 💕';
+                fireConfetti(20);
+            }
+            if (noClickCount > 15) {
+                document.getElementById('finalResponse').textContent = '💍 Jui, তুমি আমার জীবন! শুধু একটি "হ্যাঁ" চাই! 💍';
+                fireConfetti(40);
+            }
+        }
+
+        // =============================================
+        // 6. CONFETTI
+        // =============================================
+        function fireConfetti(count = 60, rainbow = false) {
+            const container = document.getElementById('confettiContainer');
+            const colors = rainbow ?
+                ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff', '#ff00ff', '#e91e63', '#f06292', '#ff6f00'] :
+                ['#e91e63', '#f06292', '#ff6f00', '#4caf50', '#2196f3', '#ffeb3b', '#9c27b0', '#ff5722', '#00bcd4'];
+
             for (let i = 0; i < count; i++) {
                 const el = document.createElement('div');
-                el.className = 'confetti';
+                el.className = 'confetti-piece';
                 el.style.background = colors[Math.floor(Math.random() * colors.length)];
                 el.style.left = Math.random() * 100 + '%';
                 el.style.width = (6 + Math.random() * 14) + 'px';
                 el.style.height = (6 + Math.random() * 14) + 'px';
                 el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
                 el.style.animationDuration = (1.5 + Math.random() * 4) + 's';
-                el.style.animationDelay = (Math.random() * 1.5) + 's';
-                confettiContainer.appendChild(el);
-                
-                setTimeout(() => {
-                    if (el.parentNode) el.remove();
-                }, 6000);
+                el.style.animationDelay = (Math.random() * 2) + 's';
+                if (rainbow) el.style.boxShadow = '0 0 10px currentColor';
+                container.appendChild(el);
+                setTimeout(() => { if (el.parentNode) el.remove(); }, 7000);
             }
         }
-
-        // =============================================
-        // 6. RIPPLE EFFECT
-        // =============================================
-        function createRipple(e, btn) {
-            const rect = btn.getBoundingClientRect();
-            const ripple = document.createElement('span');
-            const size = Math.max(rect.width, rect.height);
-            const x = e.clientX - rect.left - size / 2;
-            const y = e.clientY - rect.top - size / 2;
-            ripple.style.cssText = `
-                position: absolute;
-                width: ${size}px;
-                height: ${size}px;
-                left: ${x}px;
-                top: ${y}px;
-                border-radius: 50%;
-                background: rgba(255,255,255,0.6);
-                transform: scale(0);
-                animation: rippleAnim 0.6s ease-out forwards;
-                pointer-events: none;
-            `;
-            btn.style.position = 'relative';
-            btn.style.overflow = 'hidden';
-            btn.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 700);
-        }
-
-        // Add ripple animation
-        const styleRipple = document.createElement('style');
-        styleRipple.textContent = `
-            @keyframes rippleAnim {
-                to { transform: scale(4); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(styleRipple);
 
         // =============================================
         // 7. KEYBOARD EASTER EGG
@@ -856,24 +702,21 @@
         let secret = '';
         document.addEventListener('keydown', function(e) {
             secret += e.key.toLowerCase();
-            if (secret.includes('disney')) {
-                fireConfetti(60);
-                alert('✨ Disney Magic! Rayhan & Jui-র জন্য শুভকামনা! ✨');
+            if (secret.includes('love')) {
+                fireConfetti(50, true);
+                document.getElementById('finalResponse').textContent = '💖 I Love You, Rayhan & Jui! 💖';
+                document.getElementById('finalResponse').style.color = '#ffeb3b';
                 secret = '';
             }
             if (secret.length > 20) secret = secret.slice(-10);
         });
 
         // =============================================
-        // 8. RESPONSIVE HANDLING
+        // 8. AUTO START
         // =============================================
-        window.addEventListener('resize', function() {
-            // Adjust no button if needed
-        });
-
-        console.log('💕 Disney Love Story — Rayhan & Jui 💕');
-        console.log('🌟 Type "disney" for magic!');
-        console.log('😈 "না" বোতামটি লাফাবে এবং "I Love You" দেখাবে!');
+        console.log('💕 Rayhan & Jui - Love Adventure 💕');
+        console.log('🌟 Type "love" for a surprise!');
+        console.log('🎮 ৩টি চ্যালেঞ্জ পার করে প্রোপোজাল জিতো!');
     </script>
 </body>
 </html>
