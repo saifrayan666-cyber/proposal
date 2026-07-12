@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>💕 Rayhan & Jui - The Love Adventure</title>
+    <title>💕 Rayhan & Jui - The Ultimate Love Adventure</title>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
     <style>
+        /* ===== RESET & BASE ===== */
         * {
             margin: 0;
             padding: 0;
@@ -16,8 +17,38 @@
             font-family: 'Quicksand', sans-serif;
             background: linear-gradient(145deg, #0a0015, #1a0a2e, #2d1b4e);
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
             color: white;
+            position: relative;
+        }
+
+        /* ===== LOVE FLOATING TEXT ===== */
+        .love-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.2rem;
+            color: rgba(233, 30, 99, 0.08);
+            animation: floatLove linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatLove {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
         }
 
         /* ===== STARFIELD ===== */
@@ -39,35 +70,78 @@
         }
 
         @keyframes twinkle {
-            0% { opacity: 0.2; transform: scale(0.8); }
-            100% { opacity: 1; transform: scale(1.2); }
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
         }
 
         /* ===== CONTAINER ===== */
         .container {
             position: relative;
             z-index: 1;
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 20px;
-            height: 100vh;
+            padding: 15px;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
         }
 
+        /* ===== HEADER ===== */
+        .game-header {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .game-header .love-counter {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e91e63;
+        }
+
+        .game-header .love-counter span {
+            color: #ffeb3b;
+        }
+
+        .game-header .level-display {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .game-header .level-display .highlight {
+            color: #e91e63;
+            font-weight: 700;
+        }
+
         /* ===== SCREENS ===== */
         .screen {
             display: none;
             width: 100%;
-            max-width: 700px;
-            background: rgba(255,255,255,0.05);
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(20px);
             border-radius: 60px;
-            padding: 50px 40px;
-            border: 2px solid rgba(255,255,255,0.1);
-            box-shadow: 0 50px 150px rgba(233, 30, 99, 0.15);
+            padding: 40px 35px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 50px 150px rgba(233, 30, 99, 0.1);
             text-align: center;
             animation: fadeSlide 0.6s ease;
         }
@@ -77,37 +151,14 @@
         }
 
         @keyframes fadeSlide {
-            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        /* ===== CHARACTERS ===== */
-        .char-display {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-            margin: 20px 0;
-        }
-
-        .char-display .avatar {
-            font-size: 4.5rem;
-            animation: floatChar 2.5s ease-in-out infinite;
-            display: inline-block;
-        }
-
-        .char-display .avatar:nth-child(2) { animation-delay: 0.5s; }
-
-        @keyframes floatChar {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-15px) scale(1.05); }
-        }
-
-        .char-display .vs {
-            font-size: 2rem;
-            color: #e91e63;
-            font-weight: 700;
-            font-family: 'Pacifico', cursive;
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         /* ===== TITLE ===== */
@@ -117,27 +168,84 @@
             background: linear-gradient(135deg, #e91e63, #f06292, #ff6f00);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         .subtitle {
-            font-size: 1.1rem;
-            color: rgba(255,255,255,0.6);
-            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .love-message {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.4rem;
+            color: #e91e63;
+            margin: 5px 0 15px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== CHARACTERS ===== */
+        .char-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .char-display .avatar {
+            font-size: 4.5rem;
+            animation: floatChar 2.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        .char-display .avatar:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes floatChar {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-15px) scale(1.05);
+            }
+        }
+
+        .char-display .vs {
+            font-size: 2.5rem;
+            color: #e91e63;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+            animation: pulseHeart 1s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
         }
 
         /* ===== BUTTONS ===== */
         .btn {
-            padding: 16px 50px;
-            font-size: 1.3rem;
+            padding: 14px 45px;
+            font-size: 1.2rem;
             font-weight: 700;
             border: none;
             border-radius: 60px;
             cursor: pointer;
             font-family: 'Quicksand', sans-serif;
             transition: 0.3s;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
             letter-spacing: 1px;
+            display: inline-block;
         }
 
         .btn-primary {
@@ -150,17 +258,6 @@
             box-shadow: 0 15px 50px rgba(233, 30, 99, 0.4);
         }
 
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.05);
-        }
-
         .btn-success {
             background: linear-gradient(135deg, #4caf50, #66bb6a);
             color: white;
@@ -171,76 +268,267 @@
             box-shadow: 0 15px 50px rgba(76, 175, 80, 0.4);
         }
 
-        /* ===== CHALLENGE ===== */
-        .challenge-box {
-            background: rgba(255,255,255,0.05);
-            border-radius: 40px;
-            padding: 30px 25px;
-            margin: 20px 0;
-            border: 1px solid rgba(255,255,255,0.08);
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.12);
         }
 
-        .challenge-box .question {
-            font-size: 1.4rem;
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .progress-dot {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: 0.5s;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .progress-dot.done {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+            color: #4caf50;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.2);
+        }
+
+        .progress-dot.active {
+            background: rgba(233, 30, 99, 0.2);
+            border-color: #e91e63;
+            color: #e91e63;
+            animation: pulseDot 1s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(233, 30, 99, 0.2);
+        }
+
+        @keyframes pulseDot {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== CHALLENGE 1: MEMORY CARD ===== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 400px;
+            margin: 15px auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, rgba(233, 30, 99, 0.15), rgba(233, 30, 99, 0.05));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            user-select: none;
+        }
+
+        .memory-card:hover:not(.matched):not(.flipped) {
+            transform: scale(1.03);
+            border-color: rgba(233, 30, 99, 0.3);
+        }
+
+        .memory-card.flipped {
+            background: rgba(233, 30, 99, 0.2);
+            border-color: #e91e63;
+            transform: scale(0.95);
+        }
+
+        .memory-card.matched {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+            cursor: default;
+            transform: scale(0.9);
+        }
+
+        .memory-card .card-back {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .memory-card .card-front {
+            display: none;
+        }
+
+        .memory-card.flipped .card-front,
+        .memory-card.matched .card-front {
+            display: block;
+        }
+
+        .memory-card.flipped .card-back,
+        .memory-card.matched .card-back {
+            display: none;
+        }
+
+        /* ===== CHALLENGE 2: ROSE PUZZLE ===== */
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .puzzle-slots {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .puzzle-slot {
+            width: 70px;
+            height: 70px;
+            border: 3px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .puzzle-slot.filled {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .puzzle-pieces {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .puzzle-piece {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .puzzle-piece:hover:not(.placed) {
+            transform: scale(1.05);
+            border-color: #e91e63;
+        }
+
+        .puzzle-piece.placed {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        /* ===== CHALLENGE 3: LOVE QUIZ ===== */
+        .quiz-container {
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .quiz-question {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            border-left: 3px solid rgba(233, 30, 99, 0.3);
+        }
+
+        .quiz-question .q-text {
             font-weight: 600;
-            margin-bottom: 20px;
-            color: rgba(255,255,255,0.9);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        .options {
+        .quiz-options {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 15px;
+            gap: 8px;
         }
 
-        .option-btn {
-            padding: 15px 20px;
-            border-radius: 30px;
-            border: 2px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.05);
+        .quiz-opt {
+            padding: 8px 14px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
             color: white;
-            font-size: 1.1rem;
-            font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
             font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
         }
 
-        .option-btn:hover {
-            background: rgba(233, 30, 99, 0.2);
+        .quiz-opt:hover:not(:disabled) {
+            background: rgba(233, 30, 99, 0.15);
             border-color: #e91e63;
-            transform: scale(1.02);
         }
 
-        .option-btn.correct {
+        .quiz-opt.correct {
             background: rgba(76, 175, 80, 0.3);
             border-color: #4caf50;
         }
 
-        .option-btn.wrong {
+        .quiz-opt.wrong {
             background: rgba(244, 67, 54, 0.3);
             border-color: #f44336;
         }
 
-        .option-btn:disabled {
+        .quiz-opt:disabled {
             cursor: not-allowed;
             opacity: 0.6;
         }
 
-        /* ===== STAR CATCH GAME ===== */
+        /* ===== CHALLENGE 4: STAR CATCH ===== */
         .star-game-area {
             position: relative;
-            height: 250px;
-            background: rgba(0,0,0,0.3);
+            height: 280px;
+            background: rgba(0, 0, 0, 0.3);
             border-radius: 30px;
             overflow: hidden;
             margin: 15px 0;
-            border: 2px solid rgba(255,255,255,0.05);
+            border: 2px solid rgba(255, 255, 255, 0.05);
         }
 
         .catch-star {
             position: absolute;
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             cursor: pointer;
             animation: starFloat 2s ease-in-out infinite;
             transition: 0.1s;
@@ -252,8 +540,13 @@
         }
 
         @keyframes starFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(20deg); }
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(20deg);
+            }
         }
 
         .score-display {
@@ -261,57 +554,104 @@
             font-weight: 700;
             color: #ffeb3b;
             margin: 10px 0;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 20px;
+            border-radius: 30px;
+            z-index: 5;
         }
 
-        /* ===== PROGRESS ===== */
-        .progress-bar {
+        /* ===== CHALLENGE 5: MUSIC PUZZLE ===== */
+        .music-notes {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 15px 0;
         }
 
-        .progress-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.15);
-            transition: 0.5s;
+        .music-note {
+            font-size: 3.5rem;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: 0.3s;
         }
 
-        .progress-dot.done {
-            background: #4caf50;
-            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+        .music-note:hover:not(:disabled) {
+            transform: scale(1.1);
+            border-color: #e91e63;
+            background: rgba(233, 30, 99, 0.1);
         }
 
-        .progress-dot.active {
-            background: #e91e63;
-            box-shadow: 0 0 30px rgba(233, 30, 99, 0.4);
-            animation: pulseDot 1s ease-in-out infinite;
+        .music-note.selected {
+            border-color: #ffeb3b;
+            background: rgba(255, 235, 59, 0.1);
+            box-shadow: 0 0 40px rgba(255, 235, 59, 0.1);
         }
 
-        @keyframes pulseDot {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.4); }
+        .music-note.correct {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.2);
         }
 
-        /* ===== PROPOSAL FINAL ===== */
+        .music-note.wrong {
+            border-color: #f44336;
+            background: rgba(244, 67, 54, 0.2);
+        }
+
+        .music-note:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .music-sequence {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 10px 0;
+        }
+
+        .music-sequence .highlight {
+            color: #ffeb3b;
+            font-weight: 700;
+        }
+
+        /* ===== FINAL PROPOSAL ===== */
         .proposal-final .big-heart {
-            font-size: 6rem;
+            font-size: 7rem;
             display: block;
             animation: pulseHeart 1s ease-in-out infinite;
         }
 
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
         .proposal-final .love-text {
-            font-size: 1.8rem;
+            font-size: 2rem;
             font-weight: 700;
             color: #e91e63;
             margin: 15px 0;
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* ===== FEEDBACK ===== */
+        .feedback {
+            font-weight: 600;
+            margin-top: 12px;
+            min-height: 35px;
+            font-size: 1.1rem;
+        }
+
+        .feedback.success {
+            color: #4caf50;
+        }
+        .feedback.error {
+            color: #f44336;
+        }
+        .feedback.info {
+            color: #ffeb3b;
         }
 
         /* ===== CONFETTI ===== */
@@ -335,31 +675,107 @@
         }
 
         @keyframes confettiFall {
-            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
-            100% { transform: translateY(110vh) rotate(720deg) scale(0.2); opacity: 0; }
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.2);
+                opacity: 0;
+            }
         }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 700px) {
-            .screen { padding: 30px 20px; border-radius: 40px; }
-            .title { font-size: 2rem; }
-            .char-display .avatar { font-size: 3.5rem; }
-            .options { grid-template-columns: 1fr; }
-            .proposal-final .love-text { font-size: 1.4rem; }
-            .star-game-area { height: 200px; }
+            .screen {
+                padding: 25px 18px;
+                border-radius: 40px;
+            }
+            .title {
+                font-size: 2rem;
+            }
+            .char-display .avatar {
+                font-size: 3.5rem;
+            }
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 300px;
+            }
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            .puzzle-slot {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+            .puzzle-piece {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+            .game-header {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            .progress-dot {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            .music-note {
+                font-size: 2.5rem;
+                padding: 10px 18px;
+            }
+            .star-game-area {
+                height: 200px;
+            }
+            .catch-star {
+                font-size: 2rem;
+            }
         }
 
         @media (max-width: 450px) {
-            .screen { padding: 20px 15px; }
-            .title { font-size: 1.6rem; }
-            .char-display { gap: 15px; }
-            .char-display .avatar { font-size: 2.8rem; }
-            .btn { padding: 12px 30px; font-size: 1rem; }
-            .challenge-box .question { font-size: 1.1rem; }
+            .screen {
+                padding: 15px 12px;
+                border-radius: 30px;
+            }
+            .title {
+                font-size: 1.6rem;
+            }
+            .char-display {
+                gap: 12px;
+            }
+            .char-display .avatar {
+                font-size: 2.8rem;
+            }
+            .char-display .vs {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.95rem;
+            }
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+                max-width: 250px;
+            }
+            .memory-card {
+                font-size: 1.8rem;
+            }
+            .progress-dot {
+                width: 28px;
+                height: 28px;
+                font-size: 0.7rem;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- ===== FLOATING LOVE TEXT ===== -->
+    <div id="loveFloats"></div>
 
     <!-- ===== STARFIELD ===== -->
     <div class="stars" id="starfield"></div>
@@ -370,7 +786,13 @@
     <!-- ===== MAIN CONTAINER ===== -->
     <div class="container">
 
-        <!-- ===== SCREEN 1: INTRO ===== -->
+        <!-- ===== GAME HEADER ===== -->
+        <div class="game-header" id="gameHeader">
+            <div class="love-counter">💕 I Love You <span id="loveCount">❤️</span></div>
+            <div class="level-display">চ্যালেঞ্জ: <span class="highlight" id="levelDisplay">০</span>/৬</div>
+        </div>
+
+        <!-- ===== SCREEN 0: INTRO ===== -->
         <div class="screen active" id="screenIntro">
             <div class="char-display">
                 <span class="avatar">👦</span>
@@ -378,73 +800,116 @@
                 <span class="avatar">👧</span>
             </div>
             <h1 class="title">🌟 Rayhan & Jui 🌟</h1>
-            <p class="subtitle">💕 একটি ম্যাজিক্যাল লাভ অ্যাডভেঞ্চার 💕</p>
-            <p style="color:rgba(255,255,255,0.7);margin:15px 0;font-size:1.05rem;line-height:1.6;">
-                Jui, Rayhan তোমার জন্য <span style="color:#e91e63;font-weight:700;">৩টি চ্যালেঞ্জ</span> রেখেছে!<br />
-                সব চ্যালেঞ্জ পাস করলে পাবে <span style="color:#ffeb3b;font-weight:700;">একটি বিশেষ সারপ্রাইজ</span>! 💕
+            <p class="subtitle">💕 দ্য আলটিমেট লাভ অ্যাডভেঞ্চার 💕</p>
+            <div class="love-message">"I Love You, Jui!" ❤️</div>
+            <p style="color: rgba(255, 255, 255, 0.7); font-size: 1.05rem; line-height: 1.7; margin: 12px 0;">
+                Rayhan তোমার জন্য <span style="color: #e91e63; font-weight: 700;">৬টি চ্যালেঞ্জ</span> রেখেছে!<br />
+                প্রতিটি চ্যালেঞ্জে প্রমাণ করো তোমার ভালোবাসা! 💕
             </p>
             <button class="btn btn-primary" onclick="startAdventure()">🚀 যাত্রা শুরু করো!</button>
         </div>
 
-        <!-- ===== SCREEN 2: CHALLENGE 1 ===== -->
-        <div class="screen" id="screenChallenge1">
-            <div class="progress-bar">
-                <span class="progress-dot active"></span>
-                <span class="progress-dot"></span>
-                <span class="progress-dot"></span>
+        <!-- ===== SCREEN 1: MEMORY CARD ===== -->
+        <div class="screen" id="screen1">
+            <div class="progress-dots" id="dots1">
+                <span class="progress-dot active">❤️</span>
+                <span class="progress-dot">🌹</span>
+                <span class="progress-dot">💎</span>
+                <span class="progress-dot">⭐</span>
+                <span class="progress-dot">🎵</span>
+                <span class="progress-dot">💍</span>
             </div>
-            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">🌹 চ্যালেঞ্জ ১</h2>
-            <div class="challenge-box">
-                <div class="question">Rayhan তোমাকে প্রথম যে ফুলটি দিয়েছিল সেটি কী ছিল?</div>
-                <div class="options" id="options1">
-                    <button class="option-btn" onclick="checkAnswer(1, 'red')">🌹 লাল গোলাপ</button>
-                    <button class="option-btn" onclick="checkAnswer(1, 'yellow')">🌻 সূর্যমুখী</button>
-                    <button class="option-btn" onclick="checkAnswer(1, 'pink')">🌸 গোলাপি গোলাপ</button>
-                    <button class="option-btn" onclick="checkAnswer(1, 'white')">🤍 সাদা গোলাপ</button>
-                </div>
-            </div>
-            <p id="feedback1" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:1.8rem;">❤️ চ্যালেঞ্জ ১: হার্ট মেমরি</h2>
+            <div class="love-message">"Love is about remembering every moment!" 💕</div>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">সব জোড়া মিলাও — ভালোবাসার স্মৃতি!</p>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div class="feedback" id="feedback1"></div>
         </div>
 
-        <!-- ===== SCREEN 3: CHALLENGE 2 ===== -->
-        <div class="screen" id="screenChallenge2">
-            <div class="progress-bar">
-                <span class="progress-dot done"></span>
-                <span class="progress-dot active"></span>
-                <span class="progress-dot"></span>
+        <!-- ===== SCREEN 2: ROSE PUZZLE ===== -->
+        <div class="screen" id="screen2">
+            <div class="progress-dots" id="dots2">
+                <span class="progress-dot done">❤️</span>
+                <span class="progress-dot active">🌹</span>
+                <span class="progress-dot">💎</span>
+                <span class="progress-dot">⭐</span>
+                <span class="progress-dot">🎵</span>
+                <span class="progress-dot">💍</span>
             </div>
-            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">💎 চ্যালেঞ্জ ২</h2>
-            <div class="challenge-box">
-                <div class="question">Rayhan-এর হৃদয়ে কতটি স্পেশাল মেমোরি আছে?</div>
-                <div class="options" id="options2">
-                    <button class="option-btn" onclick="checkAnswer(2, '3')">🌟 ৩টি</button>
-                    <button class="option-btn" onclick="checkAnswer(2, '5')">🌟 ৫টি</button>
-                    <button class="option-btn" onclick="checkAnswer(2, '7')">🌟 ৭টি</button>
-                    <button class="option-btn" onclick="checkAnswer(2, 'infinite')">♾️ অসীম</button>
-                </div>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:1.8rem;">🌹 চ্যালেঞ্জ ২: রোজ পাজল</h2>
+            <div class="love-message">"A rose for my love, Jui!" 🌹</div>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">সঠিক ক্রমে সাজাও — "I LOVE YOU"</p>
+            <div class="puzzle-container">
+                <div class="puzzle-slots" id="puzzleSlots"></div>
+                <div class="puzzle-pieces" id="puzzlePieces"></div>
             </div>
-            <p id="feedback2" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
+            <div class="feedback" id="feedback2"></div>
         </div>
 
-        <!-- ===== SCREEN 4: CHALLENGE 3 ===== -->
-        <div class="screen" id="screenChallenge3">
-            <div class="progress-bar">
-                <span class="progress-dot done"></span>
-                <span class="progress-dot done"></span>
-                <span class="progress-dot active"></span>
+        <!-- ===== SCREEN 3: LOVE QUIZ ===== -->
+        <div class="screen" id="screen3">
+            <div class="progress-dots" id="dots3">
+                <span class="progress-dot done">❤️</span>
+                <span class="progress-dot done">🌹</span>
+                <span class="progress-dot active">💎</span>
+                <span class="progress-dot">⭐</span>
+                <span class="progress-dot">🎵</span>
+                <span class="progress-dot">💍</span>
             </div>
-            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:2rem;">🌟 চ্যালেঞ্জ ৩</h2>
-            <div class="challenge-box">
-                <div class="question">✨ ১০টি তারা ধরো! ✨<br /><span style="font-size:0.9rem;color:rgba(255,255,255,0.6);">তারাগুলোতে ক্লিক করো</span></div>
-                <div class="star-game-area" id="starGameArea">
-                    <div class="score-display" id="starScore">⭐ 0 / 10</div>
-                </div>
-            </div>
-            <p id="feedback3" style="font-weight:600;margin-top:10px;min-height:30px;"></p>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:1.8rem;">💎 চ্যালেঞ্জ ৩: লাভ কুইজ</h2>
+            <div class="love-message">"True love knows all answers!" 💕</div>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">৫টি প্রশ্ন — সব সঠিক দিতে হবে!</p>
+            <div class="quiz-container" id="quizContainer"></div>
+            <div class="feedback" id="feedback3"></div>
         </div>
 
-        <!-- ===== SCREEN 5: FINAL PROPOSAL ===== -->
-        <div class="screen proposal-final" id="screenFinal">
+        <!-- ===== SCREEN 4: STAR CATCH ===== -->
+        <div class="screen" id="screen4">
+            <div class="progress-dots" id="dots4">
+                <span class="progress-dot done">❤️</span>
+                <span class="progress-dot done">🌹</span>
+                <span class="progress-dot done">💎</span>
+                <span class="progress-dot active">⭐</span>
+                <span class="progress-dot">🎵</span>
+                <span class="progress-dot">💍</span>
+            </div>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:1.8rem;">⭐ চ্যালেঞ্জ ৪: স্টার ক্যাচ</h2>
+            <div class="love-message">"You are my shining star!" ⭐</div>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">১৫টি তারা ধরো — ভালোবাসার আলো!</p>
+            <div class="star-game-area" id="starGameArea">
+                <div class="score-display" id="starScore">⭐ 0 / 15</div>
+            </div>
+            <div class="feedback" id="feedback4"></div>
+        </div>
+
+        <!-- ===== SCREEN 5: MUSIC PUZZLE ===== -->
+        <div class="screen" id="screen5">
+            <div class="progress-dots" id="dots5">
+                <span class="progress-dot done">❤️</span>
+                <span class="progress-dot done">🌹</span>
+                <span class="progress-dot done">💎</span>
+                <span class="progress-dot done">⭐</span>
+                <span class="progress-dot active">🎵</span>
+                <span class="progress-dot">💍</span>
+            </div>
+            <h2 style="font-family:'Pacifico',cursive;color:#e91e63;font-size:1.8rem;">🎵 চ্যালেঞ্জ ৫: মিউজিক পাজল</h2>
+            <div class="love-message">"Our love has the sweetest melody!" 🎵</div>
+            <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.95rem;">সঠিক নোট বেছে নাও — "I ❤️ U"</p>
+            <div class="music-sequence" id="musicSequence">সিকোয়েন্স: <span class="highlight" id="musicTarget">❤️ 🎵 💕</span></div>
+            <div class="music-notes" id="musicNotes"></div>
+            <div class="feedback" id="feedback5"></div>
+        </div>
+
+        <!-- ===== SCREEN 6: FINAL PROPOSAL ===== -->
+        <div class="screen proposal-final" id="screen6">
+            <div class="progress-dots" id="dots6">
+                <span class="progress-dot done">❤️</span>
+                <span class="progress-dot done">🌹</span>
+                <span class="progress-dot done">💎</span>
+                <span class="progress-dot done">⭐</span>
+                <span class="progress-dot done">🎵</span>
+                <span class="progress-dot done" style="background:rgba(255,215,0,0.3);border-color:#ffd700;color:#ffd700;">🏆</span>
+            </div>
             <div class="char-display">
                 <span class="avatar">👦</span>
                 <span class="vs">💕</span>
@@ -452,16 +917,17 @@
             </div>
             <span class="big-heart">💖</span>
             <h1 class="title">🎉 তুমি জিতে গেছো! 🎉</h1>
-            <div class="love-text">Jui, তুমি আমার চিরকালের!</div>
-            <p style="color:rgba(255,255,255,0.8);font-size:1.2rem;margin:15px 0;">
+            <div class="love-text">I Love You, Jui! ❤️</div>
+            <p style="color: rgba(255, 255, 255, 0.85); font-size: 1.2rem; margin: 12px 0; line-height: 1.8;">
+                🌹 তুমি প্রমাণ করেছো যে ভালোবাসা সত্যিই অসীম! 🌹<br />
                 ❤️ Rayhan তোমাকে অসীম ভালোবাসে ❤️<br />
-                🌹 তুমি কি আমার সাথে সারাজীবন কাটাতে রাজি? 🌹
+                💍 তুমি কি আমার সাথে সারাজীবন কাটাতে রাজি? 💍
             </p>
-            <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
                 <button class="btn btn-success" onclick="sayYes()">💍 হ্যাঁ, অবশ্যই!</button>
                 <button class="btn btn-secondary" id="finalNo" onclick="evadeNo(this)">😅 না, এখনই না</button>
             </div>
-            <p id="finalResponse" style="font-size:1.3rem;font-weight:700;margin-top:20px;min-height:40px;"></p>
+            <div class="feedback" id="finalResponse"></div>
         </div>
 
     </div>
@@ -487,154 +953,440 @@
         })();
 
         // =============================================
-        // 2. SCREEN MANAGEMENT
+        // 2. FLOATING LOVE TEXT
         // =============================================
+        (function createLoveFloats() {
+            const container = document.getElementById('loveFloats');
+            const texts = ['I Love You', '💕', '❤️', 'Rayhan ❤️ Jui', 'Forever', 'Love', '💖', 'Jui', 'Rayhan'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.className = 'love-float';
+                el.textContent = texts[i % texts.length];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                el.style.animationDuration = (20 + Math.random() * 40) + 's';
+                el.style.animationDelay = (Math.random() * 30) + 's';
+                container.appendChild(el);
+            }
+        })();
+
+        // =============================================
+        // 3. SCREEN MANAGEMENT
+        // =============================================
+        let currentLevel = 0;
+        const totalLevels = 6;
+
         function showScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(id).classList.add('active');
+            document.getElementById('levelDisplay').textContent = currentLevel;
+            updateLoveCounter();
         }
 
-        let currentChallenge = 0;
+        function updateLoveCounter() {
+            const counters = ['❤️', '💕', '💖', '💗', '💞', '💝'];
+            document.getElementById('loveCount').textContent = counters[currentLevel % counters.length] + ' I Love You!';
+        }
 
         function startAdventure() {
-            currentChallenge = 0;
-            showScreen('screenChallenge1');
-            resetChallenge1();
+            currentLevel = 1;
+            showScreen('screen1');
+            initMemoryGame();
         }
 
         // =============================================
-        // 3. CHALLENGE 1
+        // 4. CHALLENGE 1: MEMORY CARD
         // =============================================
-        let challenge1Done = false;
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let memoryLocked = false;
 
-        function resetChallenge1() {
-            challenge1Done = false;
-            document.querySelectorAll('#options1 .option-btn').forEach(b => {
-                b.disabled = false;
-                b.className = 'option-btn';
+        function initMemoryGame() {
+            const emojis = ['💕', '❤️', '💖', '💗', '💝', '💞', '💘', '💓'];
+            const deck = [...emojis, ...emojis];
+            // Shuffle
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            memoryCards = deck;
+            flippedCards = [];
+            matchedPairs = 0;
+            memoryLocked = false;
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            deck.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = index;
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <span class="card-back">❓</span>
+                    <span class="card-front">${emoji}</span>
+                `;
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
             });
-            document.getElementById('feedback1').textContent = '';
+            document.getElementById('feedback1').textContent = '💕 জোড়া মিলাও!';
+            document.getElementById('feedback1').className = 'feedback info';
         }
 
-        function checkAnswer(challenge, value) {
-            if (challenge === 1) {
-                if (challenge1Done) return;
-                const btns = document.querySelectorAll('#options1 .option-btn');
-                if (value === 'red') {
-                    btns.forEach(b => {
-                        b.disabled = true;
-                        if (b.textContent.includes('লাল')) b.classList.add('correct');
-                        else b.classList.add('wrong');
-                    });
-                    document.getElementById('feedback1').textContent = '✅ সঠিক! Rayhan তোমাকে প্রথম লাল গোলাপ দিয়েছিল! 💕';
-                    challenge1Done = true;
-                    setTimeout(() => showScreen('screenChallenge2'), 1500);
+        function flipCard(card) {
+            if (memoryLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                memoryLocked = true;
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.emoji === c2.dataset.emoji) {
+                    c1.classList.add('matched');
+                    c2.classList.add('matched');
+                    matchedPairs++;
+                    flippedCards = [];
+                    memoryLocked = false;
+                    document.getElementById('feedback1').textContent = '✅ সঠিক! 💕';
+                    document.getElementById('feedback1').className = 'feedback success';
+
+                    if (matchedPairs === 8) {
+                        document.getElementById('feedback1').textContent = '🎉 সব জোড়া মিলিয়েছো! চলে যাও পরের চ্যালেঞ্জে! 💕';
+                        document.getElementById('feedback1').className = 'feedback success';
+                        setTimeout(() => nextLevel('screen2'), 1500);
+                    }
                 } else {
-                    btns.forEach(b => {
-                        if (b.textContent.includes(value === 'yellow' ? 'সূর্যমুখী' : value === 'pink' ? 'গোলাপি' :
-                                'সাদা')) {
-                            b.classList.add('wrong');
-                            b.disabled = true;
-                        }
-                    });
-                    document.getElementById('feedback1').textContent = '❌ উফ! আবার চেষ্টা করো! 💕';
-                }
-            } else if (challenge === 2) {
-                if (document.getElementById('feedback2').textContent.includes('সঠিক')) return;
-                const btns = document.querySelectorAll('#options2 .option-btn');
-                if (value === 'infinite') {
-                    btns.forEach(b => {
-                        b.disabled = true;
-                        if (b.textContent.includes('অসীম')) b.classList.add('correct');
-                        else b.classList.add('wrong');
-                    });
-                    document.getElementById('feedback2').textContent = '✅ সঠিক! Rayhan-এর ভালোবাসা অসীম! ♾️💕';
-                    setTimeout(() => showScreen('screenChallenge3'), 1500);
-                } else {
-                    btns.forEach(b => {
-                        if (b.textContent.includes(value === '3' ? '৩টি' : value === '5' ? '৫টি' : '৭টি')) {
-                            b.classList.add('wrong');
-                            b.disabled = true;
-                        }
-                    });
-                    document.getElementById('feedback2').textContent = '❌ উফ! আবার চেষ্টা করো! 💕';
+                    document.getElementById('feedback1').textContent = '❌ মিলে নাই! আবার চেষ্টা করো! 💕';
+                    document.getElementById('feedback1').className = 'feedback error';
+                    setTimeout(() => {
+                        c1.classList.remove('flipped');
+                        c2.classList.remove('flipped');
+                        flippedCards = [];
+                        memoryLocked = false;
+                        document.getElementById('feedback1').textContent = '💕 আবার চেষ্টা করো!';
+                        document.getElementById('feedback1').className = 'feedback info';
+                    }, 1000);
                 }
             }
         }
 
         // =============================================
-        // 4. CHALLENGE 3 - Star Catch Game
+        // 5. CHALLENGE 2: ROSE PUZZLE
+        // =============================================
+        const puzzleSolution = ['I', '❤️', 'L', 'O', 'V', 'E', 'U'];
+        const puzzleEmojis = ['I', '❤️', 'L', 'O', 'V', 'E', 'U'];
+        let puzzleSlots = [];
+        let puzzlePiecesLeft = [];
+        let puzzleCompleted = false;
+
+        function initPuzzle() {
+            puzzleCompleted = false;
+            puzzleSlots = [];
+            puzzlePiecesLeft = [...puzzleEmojis];
+            // Shuffle pieces
+            for (let i = puzzlePiecesLeft.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [puzzlePiecesLeft[i], puzzlePiecesLeft[j]] = [puzzlePiecesLeft[j], puzzlePiecesLeft[i]];
+            }
+
+            const slotsContainer = document.getElementById('puzzleSlots');
+            slotsContainer.innerHTML = '';
+            for (let i = 0; i < puzzleSolution.length; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'puzzle-slot';
+                slot.dataset.index = i;
+                slot.dataset.expected = puzzleSolution[i];
+                slot.textContent = '?';
+                slotsContainer.appendChild(slot);
+                puzzleSlots.push(null);
+            }
+
+            const piecesContainer = document.getElementById('puzzlePieces');
+            piecesContainer.innerHTML = '';
+            puzzlePiecesLeft.forEach((piece, index) => {
+                const el = document.createElement('div');
+                el.className = 'puzzle-piece';
+                el.textContent = piece;
+                el.dataset.value = piece;
+                el.dataset.index = index;
+                el.onclick = () => placePuzzlePiece(el);
+                piecesContainer.appendChild(el);
+            });
+
+            document.getElementById('feedback2').textContent = '🌹 সঠিক ক্রমে সাজাও: I ❤️ LOVE U';
+            document.getElementById('feedback2').className = 'feedback info';
+        }
+
+        function placePuzzlePiece(el) {
+            if (puzzleCompleted || el.classList.contains('placed')) return;
+
+            const value = el.dataset.value;
+            // Find first empty slot that matches
+            const slots = document.querySelectorAll('.puzzle-slot');
+            for (let i = 0; i < slots.length; i++) {
+                if (slots[i].textContent === '?' && slots[i].dataset.expected === value) {
+                    slots[i].textContent = value;
+                    slots[i].classList.add('filled');
+                    el.classList.add('placed');
+                    puzzleSlots[i] = value;
+
+                    // Check if complete
+                    if (puzzleSlots.every(s => s !== null)) {
+                        puzzleCompleted = true;
+                        document.getElementById('feedback2').textContent = '🎉 সঠিক! "I ❤️ LOVE U" — চলে যাও পরের চ্যালেঞ্জে! 💕';
+                        document.getElementById('feedback2').className = 'feedback success';
+                        fireConfetti(30);
+                        setTimeout(() => nextLevel('screen3'), 1500);
+                    }
+                    return;
+                }
+            }
+            document.getElementById('feedback2').textContent = '❌ ভুল জায়গায়! আবার চেষ্টা করো! 🌹';
+            document.getElementById('feedback2').className = 'feedback error';
+            setTimeout(() => {
+                document.getElementById('feedback2').textContent = '🌹 সঠিক ক্রমে সাজাও: I ❤️ LOVE U';
+                document.getElementById('feedback2').className = 'feedback info';
+            }, 1200);
+        }
+
+        // =============================================
+        // 6. CHALLENGE 3: LOVE QUIZ
+        // =============================================
+        const quizData = [{
+            question: 'Rayhan প্রথম Jui-কে কোথায় দেখেছিল?',
+            options: ['কফি শপ', 'বইয়ের দোকান', 'পার্ক', 'স্কুল'],
+            correct: 0
+        }, {
+            question: 'Jui-র প্রিয় ফুল কী?',
+            options: ['গোলাপ', 'জুঁই', 'গাঁদা', 'শাপলা'],
+            correct: 1
+        }, {
+            question: 'Rayhan Jui-কে কতবার "I Love You" বলেছে?',
+            options: ['১ বার', '৫ বার', '১০০ বার', 'অগণিত'],
+            correct: 3
+        }, {
+            question: 'তাদের প্রথম ডেটে কী হয়েছিল?',
+            options: ['সিনেমা দেখা', 'ফেরিস হুইলে চড়া', 'রেস্তোরাঁ', 'হাঁটা'],
+            correct: 1
+        }, {
+            question: 'Rayhan-এর হৃদয় কিসের জন্য স্পন্দিত হয়?',
+            options: ['সঙ্গীত', 'Jui-র হাসি', 'বই', 'খেলা'],
+            correct: 1
+        }];
+
+        let quizIndex = 0;
+        let quizCorrect = 0;
+
+        function initQuiz() {
+            quizIndex = 0;
+            quizCorrect = 0;
+            renderQuizQuestion();
+            document.getElementById('feedback3').textContent = '💎 ৫টি প্রশ্নের উত্তর দাও!';
+            document.getElementById('feedback3').className = 'feedback info';
+        }
+
+        function renderQuizQuestion() {
+            if (quizIndex >= quizData.length) {
+                if (quizCorrect === quizData.length) {
+                    document.getElementById('feedback3').textContent = '🎉 সব প্রশ্ন সঠিক! চলে যাও পরের চ্যালেঞ্জে! 💕';
+                    document.getElementById('feedback3').className = 'feedback success';
+                    fireConfetti(30);
+                    setTimeout(() => nextLevel('screen4'), 1500);
+                } else {
+                    document.getElementById('feedback3').textContent =
+                        `❌ ${quizCorrect}/${quizData.length} সঠিক! আবার চেষ্টা করো! 💕`;
+                    document.getElementById('feedback3').className = 'feedback error';
+                    setTimeout(() => {
+                        quizIndex = 0;
+                        quizCorrect = 0;
+                        renderQuizQuestion();
+                    }, 2000);
+                }
+                return;
+            }
+
+            const data = quizData[quizIndex];
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <div class="q-text">${quizIndex+1}. ${data.question}</div>
+                    <div class="quiz-options" id="quizOpts">
+                        ${data.options.map((opt, i) => `
+                            <button class="quiz-opt" onclick="answerQuiz(${i})">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div style="text-align:center;color:rgba(255,255,255,0.5);font-size:0.9rem;">
+                    ${quizIndex+1}/${quizData.length} — ${quizCorrect} সঠিক
+                </div>
+            `;
+        }
+
+        function answerQuiz(selected) {
+            const data = quizData[quizIndex];
+            const btns = document.querySelectorAll('#quizOpts .quiz-opt');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === data.correct) b.classList.add('correct');
+                if (i === selected && selected !== data.correct) b.classList.add('wrong');
+            });
+
+            if (selected === data.correct) {
+                quizCorrect++;
+                document.getElementById('feedback3').textContent = '✅ সঠিক! 💕';
+                document.getElementById('feedback3').className = 'feedback success';
+            } else {
+                document.getElementById('feedback3').textContent = '❌ ভুল! সঠিক উত্তর দেখো! 💕';
+                document.getElementById('feedback3').className = 'feedback error';
+            }
+
+            quizIndex++;
+            setTimeout(renderQuizQuestion, 1200);
+        }
+
+        // =============================================
+        // 7. CHALLENGE 4: STAR CATCH
         // =============================================
         let starsCaught = 0;
-        let starGameActive = true;
+        const totalStars = 15;
+        let starGameActive = false;
 
-        function startStarGame() {
+        function initStarGame() {
             const area = document.getElementById('starGameArea');
             const existing = area.querySelectorAll('.catch-star');
             existing.forEach(s => s.remove());
 
             starsCaught = 0;
             starGameActive = true;
-            document.getElementById('starScore').textContent = '⭐ 0 / 10';
-            document.getElementById('feedback3').textContent = '';
+            document.getElementById('starScore').textContent = `⭐ 0 / ${totalStars}`;
+            document.getElementById('feedback4').textContent = '⭐ তারা ধরো!';
 
-            // Create 10 stars
-            for (let i = 0; i < 10; i++) {
+            // Create stars (some hidden, some visible)
+            for (let i = 0; i < totalStars; i++) {
                 const star = document.createElement('div');
                 star.className = 'catch-star';
                 star.textContent = '⭐';
                 star.dataset.caught = 'false';
-                const x = 10 + Math.random() * 80;
-                const y = 10 + Math.random() * 70;
+                const x = 5 + Math.random() * 90;
+                const y = 5 + Math.random() * 85;
                 star.style.left = x + '%';
                 star.style.top = y + '%';
-                star.style.animationDelay = (Math.random() * 2) + 's';
-                star.style.fontSize = (1.8 + Math.random() * 1.5) + 'rem';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                star.style.fontSize = (1.8 + Math.random() * 2) + 'rem';
                 star.onclick = function(e) {
                     e.stopPropagation();
                     if (this.dataset.caught === 'true' || !starGameActive) return;
                     this.dataset.caught = 'true';
                     this.textContent = '💖';
-                    this.style.fontSize = '2.5rem';
-                    starsCaught++;
-                    document.getElementById('starScore').textContent = `⭐ ${starsCaught} / 10`;
+                    this.style.fontSize = '2.8rem';
                     this.style.animation = 'none';
-
-                    // Confetti pop
+                    starsCaught++;
+                    document.getElementById('starScore').textContent = `⭐ ${starsCaught} / ${totalStars}`;
                     fireConfetti(5);
 
-                    if (starsCaught >= 10) {
+                    if (starsCaught >= totalStars) {
                         starGameActive = false;
-                        document.getElementById('feedback3').textContent = '🎉 সব তারা ধরতে পেরেছো! তুমি জিতে গেছো! 🎉';
-                        document.getElementById('feedback3').style.color = '#ffeb3b';
-                        setTimeout(() => showScreen('screenFinal'), 1800);
+                        document.getElementById('feedback4').textContent = '🎉 সব তারা ধরেছো! চলে যাও পরের চ্যালেঞ্জে! 💕';
+                        document.getElementById('feedback4').className = 'feedback success';
+                        fireConfetti(40);
+                        setTimeout(() => nextLevel('screen5'), 1500);
                     }
                 };
                 area.appendChild(star);
             }
+
+            // Randomly hide some stars initially
+            setTimeout(() => {
+                const stars = area.querySelectorAll('.catch-star');
+                stars.forEach(s => {
+                    if (Math.random() < 0.2) {
+                        s.style.opacity = '0.3';
+                        setTimeout(() => { s.style.opacity = '1'; }, 500 + Math.random() * 1500);
+                    }
+                });
+            }, 500);
+
+            document.getElementById('feedback4').className = 'feedback info';
         }
 
-        // Start star game when screen 3 shows
-        const observer = new MutationObserver(() => {
-            if (document.getElementById('screenChallenge3').classList.contains('active')) {
-                startStarGame();
+        // =============================================
+        // 8. CHALLENGE 5: MUSIC PUZZLE
+        // =============================================
+        const musicTarget = ['❤️', '🎵', '💕'];
+        let musicSelected = [];
+        let musicAttempts = 0;
+
+        function initMusicPuzzle() {
+            musicSelected = [];
+            musicAttempts = 0;
+            const notes = ['🎵', '🎶', '❤️', '💕', '🎼', '🎹', '💖', '🎸'];
+
+            const container = document.getElementById('musicNotes');
+            container.innerHTML = '';
+            notes.forEach((note, i) => {
+                const el = document.createElement('div');
+                el.className = 'music-note';
+                el.textContent = note;
+                el.dataset.value = note;
+                el.onclick = () => selectMusicNote(el);
+                container.appendChild(el);
+            });
+
+            document.getElementById('musicTarget').textContent = '❤️ 🎵 💕';
+            document.getElementById('feedback5').textContent = '🎵 সঠিক নোট বেছে নাও!';
+            document.getElementById('feedback5').className = 'feedback info';
+        }
+
+        function selectMusicNote(el) {
+            if (el.classList.contains('selected') || el.classList.contains('correct')) return;
+
+            const value = el.dataset.value;
+            const expected = musicTarget[musicSelected.length];
+
+            if (value === expected) {
+                el.classList.add('correct');
+                musicSelected.push(value);
+                document.getElementById('feedback5').textContent = '✅ সঠিক! 💕';
+                document.getElementById('feedback5').className = 'feedback success';
+
+                if (musicSelected.length === musicTarget.length) {
+                    document.getElementById('feedback5').textContent = '🎉 "I ❤️ U" — চলে যাও শেষ চ্যালেঞ্জে! 💕';
+                    document.getElementById('feedback5').className = 'feedback success';
+                    fireConfetti(40);
+                    setTimeout(() => nextLevel('screen6'), 1500);
+                }
+            } else {
+                el.classList.add('wrong');
+                musicAttempts++;
+                document.getElementById('feedback5').textContent = `❌ ভুল! আবার চেষ্টা করো! (${musicAttempts} বার) 💕`;
+                document.getElementById('feedback5').className = 'feedback error';
+                setTimeout(() => {
+                    el.classList.remove('wrong');
+                    // Reset if too many wrong
+                    if (musicAttempts > 3) {
+                        document.querySelectorAll('.music-note').forEach(n => {
+                            n.classList.remove('correct', 'selected', 'wrong');
+                        });
+                        musicSelected = [];
+                        musicAttempts = 0;
+                        document.getElementById('feedback5').textContent = '🔄 রিসেট! আবার চেষ্টা করো! 🎵';
+                        document.getElementById('feedback5').className = 'feedback info';
+                    }
+                }, 800);
             }
-        });
-        document.querySelectorAll('.screen').forEach(s => {
-            observer.observe(s, { attributes: true, attributeFilter: ['class'] });
-        });
+        }
 
         // =============================================
-        // 5. FINAL PROPOSAL
+        // 9. FINAL PROPOSAL
         // =============================================
         let noClickCount = 0;
 
         function sayYes() {
-            document.getElementById('finalResponse').textContent = '🎉💍 হ্যাঁ!!! তুমি আমার চিরকালের! আমি তোমাকে ভালোবাসি! 💍🎉';
-            document.getElementById('finalResponse').style.color = '#4caf50';
-            fireConfetti(150, true);
-            document.querySelectorAll('#screenFinal .btn').forEach(b => b.disabled = true);
-            // Disable no button
+            document.getElementById('finalResponse').textContent = '🎉💍 হ্যাঁ!!! তুমি আমার চিরকালের! I Love You, Jui! 💍🎉';
+            document.getElementById('finalResponse').className = 'feedback success';
+            fireConfetti(200, true);
+            document.querySelectorAll('#screen6 .btn').forEach(b => b.disabled = true);
             document.getElementById('finalNo').style.opacity = '0.4';
             document.getElementById('finalNo').style.cursor = 'not-allowed';
         }
@@ -642,42 +1394,61 @@
         function evadeNo(btn) {
             noClickCount++;
             const messages = [
-                '💖 বলো হ্যাঁ!',
+                '💖 বলো হ্যাঁ! I Love You!',
                 '❤️ Rayhan loves you!',
                 '💕 তুমি আমার সবকিছু!',
-                '🌟 Please!',
-                '💗 I Love You!',
+                '🌟 Please! I Love You!',
+                '💗 I Love You 3000!',
                 '😘 বলো হ্যাঁ!',
                 '🌹 তোমার জন্য!'
             ];
             document.getElementById('finalResponse').textContent = messages[Math.floor(Math.random() * messages.length)];
-            document.getElementById('finalResponse').style.color = '#e91e63';
+            document.getElementById('finalResponse').className = 'feedback info';
 
-            // Teleport button
+            // Teleport
             const x = Math.random() * (window.innerWidth - 120);
             const y = Math.random() * (window.innerHeight - 120);
             btn.style.position = 'fixed';
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
-            btn.style.transition = '0.1s ease';
+            btn.style.transition = '0.08s ease';
 
-            if (noClickCount > 8) {
+            if (noClickCount > 5) {
                 document.getElementById('finalResponse').textContent = '😍 আমি পাগল হয়ে যাচ্ছি! বলো হ্যাঁ! 💕';
+                document.getElementById('finalResponse').className = 'feedback info';
                 fireConfetti(20);
             }
-            if (noClickCount > 15) {
+            if (noClickCount > 10) {
                 document.getElementById('finalResponse').textContent = '💍 Jui, তুমি আমার জীবন! শুধু একটি "হ্যাঁ" চাই! 💍';
+                document.getElementById('finalResponse').className = 'feedback info';
                 fireConfetti(40);
             }
         }
 
         // =============================================
-        // 6. CONFETTI
+        // 10. LEVEL NAVIGATION
+        // =============================================
+        function nextLevel(screenId) {
+            currentLevel++;
+            showScreen(screenId);
+            if (screenId === 'screen2') initPuzzle();
+            else if (screenId === 'screen3') initQuiz();
+            else if (screenId === 'screen4') initStarGame();
+            else if (screenId === 'screen5') initMusicPuzzle();
+            else if (screenId === 'screen6') {
+                document.getElementById('finalResponse').textContent = '💕 Rayhan তোমার জন্য অপেক্ষা করছে! 💕';
+                document.getElementById('finalResponse').className = 'feedback info';
+                fireConfetti(30);
+            }
+        }
+
+        // =============================================
+        // 11. CONFETTI
         // =============================================
         function fireConfetti(count = 60, rainbow = false) {
             const container = document.getElementById('confettiContainer');
             const colors = rainbow ?
-                ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff', '#ff00ff', '#e91e63', '#f06292', '#ff6f00'] :
+                ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff', '#ff00ff', '#e91e63', '#f06292'] :
                 ['#e91e63', '#f06292', '#ff6f00', '#4caf50', '#2196f3', '#ffeb3b', '#9c27b0', '#ff5722', '#00bcd4'];
 
             for (let i = 0; i < count; i++) {
@@ -697,26 +1468,41 @@
         }
 
         // =============================================
-        // 7. KEYBOARD EASTER EGG
+        // 12. KEYBOARD EASTER EGG
         // =============================================
         let secret = '';
         document.addEventListener('keydown', function(e) {
             secret += e.key.toLowerCase();
-            if (secret.includes('love')) {
-                fireConfetti(50, true);
-                document.getElementById('finalResponse').textContent = '💖 I Love You, Rayhan & Jui! 💖';
-                document.getElementById('finalResponse').style.color = '#ffeb3b';
+            if (secret.includes('iloveyou') || secret.includes('love')) {
+                fireConfetti(60, true);
+                const resp = document.getElementById('finalResponse');
+                if (resp) {
+                    resp.textContent = '💖 I Love You, Rayhan & Jui! Forever! 💖';
+                    resp.className = 'feedback success';
+                }
                 secret = '';
             }
             if (secret.length > 20) secret = secret.slice(-10);
         });
 
         // =============================================
-        // 8. AUTO START
+        // 13. INIT ON LOAD
         // =============================================
-        console.log('💕 Rayhan & Jui - Love Adventure 💕');
-        console.log('🌟 Type "love" for a surprise!');
-        console.log('🎮 ৩টি চ্যালেঞ্জ পার করে প্রোপোজাল জিতো!');
+        window.addEventListener('load', function() {
+            updateLoveCounter();
+            console.log('💕 Rayhan & Jui - Ultimate Love Adventure 💕');
+            console.log('🌟 Type "love" or "iloveyou" for a surprise!');
+            console.log('🎮 ৬টি চ্যালেঞ্জ পার করে প্রোপোজাল জিতো!');
+        });
+
+        // Fix for screen initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pre-init puzzle pieces
+            initPuzzle();
+            initQuiz();
+            initStarGame();
+            initMusicPuzzle();
+        });
     </script>
 </body>
 </html>
